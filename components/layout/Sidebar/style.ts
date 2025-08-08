@@ -1,14 +1,6 @@
-import styled from 'styled-components';
-import { X } from 'lucide-react';
-import Image from 'next/image';
+import styled from "styled-components";
 
-interface SidebarProps {
-  activeItem?: string;
-  isOpen?: boolean;
-  onClose?: () => void;
-}
-
-const SidebarContainer = styled.div.withConfig({
+export const SidebarContainer = styled.div.withConfig({
   shouldForwardProp: (prop) => prop !== 'isOpen',
 })<{ isOpen: boolean }>`
   position: fixed;
@@ -29,7 +21,7 @@ const SidebarContainer = styled.div.withConfig({
   }
 `;
 
-const Overlay = styled.div.withConfig({
+export const Overlay = styled.div.withConfig({
   shouldForwardProp: (prop) => prop !== 'isOpen',
 })<{ isOpen: boolean }>`
   position: fixed;
@@ -43,17 +35,17 @@ const Overlay = styled.div.withConfig({
   }
 `;
 
-const SidebarContent = styled.div`
+export const SidebarContent = styled.div`
   padding: ${({ theme }) => theme.spacing[6]};
 `;
 
-const Logo = styled.div`
+export const Logo = styled.div`
   display: flex;
   align-items: center;
   gap: ${({ theme }) => theme.spacing[2]};
 `;
 
-const LogoIcon = styled.div`
+export const LogoIcon = styled.div`
   width: 2rem;
   height: 2rem;
   background-color: ${({ theme }) => theme.colors.primary[600]};
@@ -69,14 +61,14 @@ const LogoIcon = styled.div`
   }
 `;
 
-const LogoText = styled.span`
+export const LogoText = styled.span`
   font-weight: 600;
   font-size: 1.125rem;
   color: #1B2528;
   font-family: 'Public Sans', sans-serif;
 `;
 
-const CloseButton = styled.button`
+export const CloseButton = styled.button`
   padding: ${({ theme }) => theme.spacing[1]};
   border-radius: ${({ theme }) => theme.borderRadius.md};
   transition: background-color ${({ theme }) => theme.transitions.fast};
@@ -91,14 +83,14 @@ const CloseButton = styled.button`
   }
 `;
 
-const Nav = styled.nav`
+export const Nav = styled.nav`
   display: flex;
   flex-direction: column;
   gap: ${({ theme }) => theme.spacing[2]};
   margin-top: ${({ theme }) => theme.spacing[8]};
 `;
 
-const NavItem = styled.div.withConfig({
+export const NavItem = styled.div.withConfig({
   shouldForwardProp: (prop) => prop !== '$active',
 })<{ $active: boolean }>`
   padding: ${({ theme }) => theme.spacing[2]} ${({ theme }) => theme.spacing[3]};
@@ -120,46 +112,9 @@ const NavItem = styled.div.withConfig({
   `}
 `;
 
-const HeaderRow = styled.div`
+export const HeaderRow = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
   margin-bottom: ${({ theme }) => theme.spacing[8]};
 `;
-
-export default function Sidebar({ activeItem = 'Dashboard', isOpen = true, onClose }: SidebarProps) {
-  const menuItems = [
-    { name: 'Dashboard', active: activeItem === 'Dashboard' },
-    { name: 'Transactions', active: activeItem === 'Transactions' },
-    { name: 'Reports', active: activeItem === 'Reports' },
-    { name: 'Settings', active: activeItem === 'Settings' },
-  ];
-
-  return (
-    <>
-      <Overlay isOpen={isOpen} onClick={onClose} />
-      
-      <SidebarContainer isOpen={isOpen}>
-        <SidebarContent>
-          <HeaderRow>
-            <Logo>
-              <Image src={'/logo.svg'} alt='finctrack-logo' width={100} height={30} />
-            </Logo>
-            
-            <CloseButton onClick={onClose}>
-              <X size={20} />
-            </CloseButton>
-          </HeaderRow>
-          
-          <Nav>
-            {menuItems.map((item) => (
-              <NavItem key={item.name} $active={item.active}>
-                {item.name}
-              </NavItem>
-            ))}
-          </Nav>
-        </SidebarContent>
-      </SidebarContainer>
-    </>
-  );
-}

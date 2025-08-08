@@ -5,61 +5,21 @@ import { ThemeProvider } from 'styled-components';
 import styled from 'styled-components';
 
 // Components
-import Sidebar from '../components/layout/Sidebar';
-import Header from '../components/layout/Header';
-import UserInfo from '../components/dashboard/UserInfo';
-import NavigationTabs from '../components/dashboard/NavigationTabs';
-import FilterPanel from '../components/dashboard/FilterPanel';
-import SummaryCard from '../components/dashboard/SummaryCard';
-import TransactionTable from '../components/dashboard/TransactionTable';
-import { SummaryCardSkeleton } from '../components/ui/LoadingSkeleton';
+import FilterPanel from '@/components/dashboard/FilterPanel';
+import NavigationTabs from '@/components/dashboard/NavigationTabs';
+import SummaryCard from '@/components/dashboard/SummaryCard';
+import UserInfo from '@/components/dashboard/UserInfo';
+import Header from '@/components/layout/Header';
+import { SummaryCardSkeleton } from '@/components/ui/LoadingSkeleton';
+import TransactionTable from '@/components/dashboard/TransactionTable';
 
 // Styles and hooks
 import { theme } from '../styles/theme';
 import { GlobalStyles } from '../styles/GlobalStyles';
 import { useTransactionData, useTransactionFilters } from '../hooks/useTransactionData';
+import { DashboardContainer, MainContent, ContentArea, SectionTitle, SummaryGrid } from './style';
+import Sidebar from '@/components/layout/Sidebar';
 
-const DashboardContainer = styled.div`
-  display: flex;
-  height: 100vh;
-  background-color: ${({ theme }) => theme.colors.gray[50]};
-  overflow: hidden;
-`;
-
-const MainContent = styled.div`
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  min-width: 0;
-`;
-
-const ContentArea = styled.div`
-  flex: 1;
-  padding: ${({ theme }) => theme.spacing[6]};
-  overflow: auto;
-`;
-
-const SummaryGrid = styled.div`
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: ${({ theme }) => theme.spacing[4]};
-  margin-bottom: ${({ theme }) => theme.spacing[8]};
-  
-  @media (min-width: ${({ theme }) => theme.breakpoints.sm}) {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  
-  @media (min-width: ${({ theme }) => theme.breakpoints.lg}) {
-    grid-template-columns: repeat(4, 1fr);
-  }
-`;
-
-const SectionTitle = styled.h2`
-  font-size: 1.125rem;
-  font-weight: 600;
-  margin-bottom: 1rem;
-  font-family: 'Public Sans', sans-serif;
-`;
 
 export default function FinTrackDashboard() {
   const [activeTab, setActiveTab] = useState('Overview');
