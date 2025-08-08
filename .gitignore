@@ -1,0 +1,6 @@
+# Ignore built files
+/dist
+/node_modules/
+/.next
+/.vercel
+/.yarn
